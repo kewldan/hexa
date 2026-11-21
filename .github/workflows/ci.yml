@@ -24,6 +24,12 @@ jobs:
         with:
           components: rustfmt, clippy
       - uses: oven-sh/setup-bun@v2
+      # setup-bun caches only the bun binary, not the packages it installs.
+      - uses: actions/cache@v6
+        with:
+          path: ~/.bun/install/cache
+          key: bun-${{ runner.os }}-${{ hashFiles('bun.lock') }}
+          restore-keys: bun-${{ runner.os }}-
       - name: Linux dependencies for Tauri
         run: |
           sudo apt-get update
@@ -93,6 +99,12 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: oven-sh/setup-bun@v2
+      # setup-bun caches only the bun binary, not the packages it installs.
+      - uses: actions/cache@v6
+        with:
+          path: ~/.bun/install/cache
+          key: bun-${{ runner.os }}-${{ hashFiles('bun.lock') }}
+          restore-keys: bun-${{ runner.os }}-
       - run: bun install --frozen-lockfile
       - name: Unit tests
         run: bunx vitest run
@@ -133,6 +145,12 @@ jobs:
         with:
           targets: ${{ matrix.targets }}
       - uses: oven-sh/setup-bun@v2
+      # setup-bun caches only the bun binary, not the packages it installs.
+      - uses: actions/cache@v6
+        with:
+          path: ~/.bun/install/cache
+          key: bun-${{ runner.os }}-${{ hashFiles('bun.lock') }}
+          restore-keys: bun-${{ runner.os }}-
       - name: Linux dependencies
         if: runner.os == 'Linux'
         run: |
